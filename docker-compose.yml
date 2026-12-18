@@ -1,0 +1,18 @@
+# Local development services for Nuvio.
+# MongoDB runs on Atlas, so only Redis is needed here.
+#   Start:  docker compose up -d
+#   Stop:   docker compose down
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: nuvio-redis
+    ports:
+      - "6379:6379"
+    # --appendonly yes: persist data to disk so queued jobs survive a container restart
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+
+volumes:
+  redis-data:
